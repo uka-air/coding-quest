@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pixel Lab · Python & Pi</title>
 <style>
-*{box-sizing:border-box}body{background:#f5f4ed;color:#192e32;margin:0 auto;padding:22px;max-width:1080px;font:16px/1.55 system-ui;color-scheme:light}header,.row,nav,form{display:flex;align-items:center;justify-content:space-between;gap:9px}header{font-size:23px;font-weight:850}small,b,summary{font-weight:700}small{font-size:13px}nav{margin:22px 0;display:grid;grid-template-columns:repeat(18,1fr);gap:4px}button,input{font:inherit;padding:10px 15px;border:0;border-radius:11px;color:#192e32;background:#e6ebe7;cursor:pointer}button{font-weight:650}button:hover{outline:2px solid #148167}nav button{padding:8px 0}nav .pass,#submit{background:#9fe7bc}nav .active,#next{background:#ffba72}main{display:grid;grid-template-columns:1.32fr 1fr;gap:18px}article,aside,details{background:white;border:1px solid #d9dfda;border-radius:21px;padding:24px;min-width:0}aside{background:#122d32;color:#e5faf0}h1{line-height:1.13;margin:10px 0;font-size:31px}h2{font-size:19px}p{margin:12px 0}pre,input{font:16px/1.6 monospace}pre{background:#17363c;color:#dcffec;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;padding:15px}input{width:100%;min-width:0;background:#f1f6f3;cursor:text;border:1px solid #86a59a}#choices button{display:block;width:100%;text-align:left;margin:8px 0}#choices button.selected{background:#b6ead0}form{margin:14px 0}#feedback{color:#11614e;font-weight:600}svg{display:block;width:100%;max-height:210px}aside button{font-size:14px}details{margin:15px auto}summary{cursor:pointer}a{color:#126553}footer{font-size:14px}#trace{overflow-wrap:anywhere;color:#a0f3c9}#line{font:14px monospace;color:#ffca8b}[hidden]{display:none!important}@media(max-width:760px){body{padding:13px}main{display:block}aside,article,details{padding:17px;margin-bottom:12px}nav{grid-template-columns:repeat(9,1fr)}header{font-size:19px}}
+*{box-sizing:border-box}body{background:#f5f4ed;color:#192e32;margin:0 auto;padding:22px;max-width:1080px;font:16px/1.55 system-ui;color-scheme:light}header,.row,nav,form{display:flex;align-items:center;justify-content:space-between;gap:9px}header{font-size:23px;font-weight:850}small,b,summary{font-weight:700}small{font-size:13px}nav{margin:22px 0;display:grid;grid-template-columns:repeat(18,1fr);gap:4px}button,input{font:inherit;padding:10px 15px;border:0;border-radius:11px;color:#192e32;background:#e6ebe7;cursor:pointer}button{font-weight:650}button:hover{outline:2px solid #148167}nav button{padding:8px 0}nav .pass,#submit{background:#9fe7bc}nav .active,#next{background:#ffba72}main{display:grid;grid-template-columns:1.32fr 1fr;gap:18px}article,aside,details{background:white;border:1px solid #d9dfda;border-radius:21px;padding:24px;min-width:0}aside{background:#122d32;color:#e5faf0}h1{line-height:1.13;margin:10px 0;font-size:31px}h2{font-size:19px}p{margin:12px 0}pre,input{font:16px/1.6 monospace}pre{background:#17363c;color:#dcffec;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;padding:15px}input{width:100%;min-width:0;background:#f1f6f3;cursor:text;border:1px solid #86a59a}#choices button{display:block;width:100%;text-align:left;margin:8px 0}#choices button.selected{background:#b6ead0}form{margin:14px 0}#feedback{color:#11614e;font-weight:600}svg{display:block;width:100%;max-height:285px}aside button{font-size:14px}details{margin:15px auto}summary{cursor:pointer}a{color:#126553}footer{font-size:14px}#trace{overflow-wrap:anywhere;color:#a0f3c9}#line{font:14px monospace;color:#ffca8b}[hidden]{display:none!important}@media(max-width:760px){body{padding:13px}main{display:block}aside,article,details{padding:17px;margin-bottom:12px}nav{grid-template-columns:repeat(9,1fr)}header{font-size:19px}}
 </style>
 <header><span>🟩 Pixel Lab <small> / Python + Pi</small></span><small id="score"></small></header>
 <nav id="nav" aria-label="Choose a mission"></nav>
@@ -12,7 +12,7 @@
 <p id="feedback" role="status"></p><button hidden id="next">Next mission →</button>
 </article>
 <aside><div class="row"><small>◉ MOCK SENSOR</small><small id="count"></small></div>
-<svg viewBox="0 -12 320 202" aria-label="Simulated side view of a bent knee"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#295057"/></pattern></defs><rect width="320" height="190" fill="url(#grid)"/><path d="M35 170H280" stroke="#769696"/><path id="leg" stroke="#94efbe" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="165" cy="105" r="8" fill="#ffb86c"/><circle id="head" r="12" fill="#94efbe"/><text id="degree" x="185" y="97" fill="#ffca8b" font-size="18"/></svg>
+<svg viewBox="0 0 320 240" role="img" aria-label="Side view of a person squatting, showing the knee angle"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#295057"/></pattern></defs><rect width="320" height="230" fill="url(#grid)"/><path d="M30 230H290" stroke="#769696"/><g id="pose" stroke-linecap="round" stroke-linejoin="round" fill="none"></g></svg>
 <div id="line"></div><p id="trace"></p>
 <div class="row"><button id="step">Next frame</button><button id="reset">Reset</button></div>
 <h2>Can you predict the count?</h2>
@@ -69,10 +69,24 @@ $('hint').onclick=()=>$('feedback').textContent=missions[index].at(-2)
 $('again').onclick=()=>show(index)
 let frames=[170,86,81,140,88,165,90,160,85],pos,down,reps
 function draw(){
-let a=frames[pos],r=(a+20)*Math.PI/180,x=165-65*Math.sin(r),y=105+65*Math.cos(r)
-$('leg').setAttribute('d','M158 166 H143 L165 105 L'+x+' '+y+' l10 -17')
-$('head').setAttribute('cx',x+16);$('head').setAttribute('cy',y-27)
-$('degree').textContent=a+'°';$('count').textContent=reps+' REPS';$('line').textContent='Frame '+(pos+1)+' / 9 · down = '+(down?'True':'False')
+const a=frames[pos], bend=(170-a)/89, tilt=5+29*bend, thigh=tilt+a-180, lean=5+34*bend
+const reach=([x,y],len,deg)=>[x+len*Math.sin(deg*Math.PI/180),y-len*Math.cos(deg*Math.PI/180)]
+const ankle=[136,220], knee=reach(ankle,53,tilt), hip=reach(knee,55,thigh), shoulder=reach(hip,63,lean), head=reach(shoulder,26,lean*.67+4)
+const elbow=reach(shoulder,35,157-57*bend), wrist=reach(elbow,29,136-56*bend), hand=reach(wrist,10,136-56*bend)
+const mint='#9ff3c9',dark='#122d32',far='#478783',gold='#ffbd72'
+const line=(pts,w,c)=>'<polyline points="'+pts.join(' ')+'" stroke="'+c+'" stroke-width="'+w+'"/>'
+const dot=([x,y],r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const limbs=c=>line([hip,knee],17,c)+line([knee,ankle],12,c)+line([[132,225],[158,225],[145,220],ankle],9,c)+line([shoulder,elbow],12,c)+line([elbow,wrist,hand],9,c)
+const [x,y]=knee
+$('pose').innerHTML='<g transform="translate(13 -4)">'+limbs(far)+'</g>'+line([shoulder,head],11,mint)+
+'<g transform="translate('+head+')"><ellipse rx="12" ry="14" fill="'+mint+'"/><path d="M10 -4L15 3H9Z" fill="'+mint+'"/><circle cx="7" cy="-2" r="1.7" fill="'+dark+'"/></g>'+
+'<g transform="translate('+hip+') rotate('+lean+')"><path d="M-15 0 Q-13 -20 -17 -52 Q-21 -75 1 -73 Q20 -73 17 -49 L13 -5 Q15 12 -2 13 Q-15 13 -15 0" fill="#50cba6"/></g>'+
+line([hip,knee],18,'#73dabb')+line([knee,ankle],12,mint)+line([[132,225],[158,225],[145,220],ankle],9,mint)+
+line([shoulder,elbow,wrist],15,dark)+line([shoulder,elbow],12,mint)+line([elbow,wrist,hand],9,mint)+dot(hand,5,mint)+
+line([hip,knee,ankle],2,'#266364')+dot(hip,4,dark)+dot(ankle,3,dark)+dot(knee,8,dark)+dot(knee,6,gold)+
+'<path d="M'+reach(knee,24,thigh)+' A24 24 0 0 0 '+reach(knee,24,tilt-180)+'" stroke="'+gold+'" stroke-width="2.5"/>'+
+line([[x+11,y],[213,y]],1.5,gold)+'<text x="222" y="'+(y-6)+'" fill="#d3e5e4" font-size="12" font-weight="bold">KNEE</text><text x="221" y="'+(y+19)+'" fill="'+gold+'" font-size="23" font-weight="bold">'+a+'°</text>'
+$('count').textContent=reps+' REPS';$('line').textContent='Frame '+(pos+1)+' / 9 · down = '+(down?'True':'False')
 $('trace').textContent=frames.slice(0,pos+1).join(' → ');$('step').disabled=pos===8}
 $('reset').onclick=()=>{pos=reps=0;down=false;draw()}
 $('step').onclick=()=>{let a=frames[++pos];if(a<=90)down=true;else if(down&&a>=160){reps++;down=false}draw()}
