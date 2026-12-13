@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pixel Lab · Python & Pi</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f4ed;color:#192e32;margin:0 auto;padding:22px;max-width:1080px;font:16px/1.55 system-ui;color-scheme:light}header,.row,nav,form{display:flex;align-items:center;justify-content:space-between;gap:9px}header{font-size:23px;font-weight:850}small,b,summary{font-weight:700}small{font-size:13px}nav{margin:22px 0;display:grid;grid-template-columns:repeat(18,1fr);gap:4px}button,input{font:inherit;padding:10px 15px;border:0;border-radius:11px;color:#192e32;background:#e6ebe7;cursor:pointer}button{font-weight:650}button:hover{outline:2px solid #148167}nav button{padding:8px 0}nav .pass,#submit{background:#9fe7bc}nav .active,#next{background:#ffba72}main{display:grid;grid-template-columns:1.32fr 1fr;gap:18px}article,aside,details{background:white;border:1px solid #d9dfda;border-radius:21px;padding:24px;min-width:0}aside{background:#122d32;color:#e5faf0}h1{line-height:1.13;margin:10px 0;font-size:31px}h2{font-size:19px}p{margin:12px 0}pre,input{font:16px/1.6 monospace}pre{background:#17363c;color:#dcffec;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;padding:15px}input{width:100%;min-width:0;background:#f1f6f3;cursor:text;border:1px solid #86a59a}#choices button{display:block;width:100%;text-align:left;margin:8px 0}#choices button.selected{background:#b6ead0}form{margin:14px 0}#feedback{color:#11614e;font-weight:600}svg{display:block;width:100%;max-height:210px}aside button{font-size:14px}details{margin:15px auto}summary{cursor:pointer}a{color:#126553}footer{font-size:14px}#trace{overflow-wrap:anywhere;color:#a0f3c9}#line{font:14px monospace;color:#ffca8b}[hidden]{display:none!important}@media(max-width:760px){body{padding:13px}main{display:block}aside,article,details{padding:17px;margin-bottom:12px}nav{grid-template-columns:repeat(9,1fr)}header{font-size:19px}}
+</style>
+<header><span>🟩 Pixel Lab <small> / Python + Pi</small></span><small id="score"></small></header>
+<nav id="nav" aria-label="Choose a mission"></nav>
+<main><article>
+<small id="unit"></small><h1 id="title"></h1><p id="desc"></p><pre id="snippet"></pre>
+<b id="question"></b><div id="choices"></div>
+<form id="answer"><input id="entry" aria-label="Your answer" placeholder="Type your answer" autocomplete="off" autocapitalize="off" spellcheck="false" required><button id="submit">Check</button></form>
+<div class="row"><button id="hint">Hint</button><button id="again">Retry</button></div>
+<p id="feedback" role="status"></p><button hidden id="next">Next mission →</button>
+</article>
+<aside><div class="row"><small>◉ MOCK SENSOR</small><small id="count"></small></div>
+<svg viewBox="0 -12 320 202" aria-label="Simulated side view of a bent knee"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#295057"/></pattern></defs><rect width="320" height="190" fill="url(#grid)"/><path d="M35 170H280" stroke="#769696"/><path id="leg" stroke="#94efbe" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="165" cy="105" r="8" fill="#ffb86c"/><circle id="head" r="12" fill="#94efbe"/><text id="degree" x="185" y="97" fill="#ffca8b" font-size="18"/></svg>
+<div id="line"></div><p id="trace"></p>
+<div class="row"><button id="step">Next frame</button><button id="reset">Reset</button></div>
+<h2>Can you predict the count?</h2>
+<p>Start standing. At 90° or below, remember “down”. At 160° or above, count once if you were down, then clear the flag. Try stepping through a double dip.</p>
+<small>Made-up angles for a coding exercise. No camera access or physical exercise needed.</small></aside></main>
+<details><summary>Real Python • Try on your computer</summary><p>Download the starter, open it in VS Code and replace <b>pass</b> inside the loop with your rules. Save it. In a terminal in the same folder, run <b>python3 practice.py</b> (Windows: <b>py practice.py</b>). Two or more cases may already pass. Aim for 7/7. Add a test of your own and ask a teammate to predict it.</p><button id="starter">Download practice.py</button></details>
+<details><summary>Physical Pi 5 + Camera Module • With your coach</summary><p>Use a Pi running Raspberry Pi OS Bookworm or later with the correct camera cable and Picamera2. Have the coach shut down and unplug the Pi before connecting the cable. After boot, check that no other app is using the camera. Ask the coach before pausing any existing service.</p>
+<pre>rpicam-hello --list-cameras
+python3 -c "from picamera2 import Picamera2"</pre>
+<p>If no camera is listed or import fails, stop and ask your coach. Otherwise download the script onto the Pi. Point the camera at LEGO only. In the script folder run the command below, then type PHOTO. Check the saved path, inspect the picture together and delete the test image when finished. Resume any service your coach paused.</p>
+<pre>python3 camera_demo.py</pre><button id="capture">Download camera_demo.py</button>
+<p><a href="https://www.raspberrypi.com/documentation/computers/camera_software.html">Raspberry Pi camera guide</a></p></details>
+<footer>18 guided exercises · Answers are checked against examples, not executed. Progress stays in this browser. <span id="warn"></span></footer>
+<script>
+const $=id=>document.getElementById(id)
+const missions=[
+['Your first print','print shows a value. Text goes inside quotes.','print("Ready")','What appears on screen?','Ready','Leave out the quotes.','Quotes mark the text in your code.'],
+['Keep score','A variable stores a value. Read from top to bottom.','reps = 2\nreps = reps + 1\nprint(reps)','What number appears?','3','Use the previous value first.','The new value replaces the old one.'],
+['Is it down?','A comparison returns True or False.','angle = 90\nprint(angle <= 90)','Predict the result.',['False','True','90'],1,'The equals sign includes the boundary.','90 counts as down in our rule.'],
+['Make a decision','Indented lines belong to the if above them.','angle = 82\nif angle ___ 90:\n    print("Down")','Fill the blank with an operator meaning “at most”.','<=','Less than or equal to.','The colon starts the block.'],
+['Read a frame','A list holds a sequence. Python starts counting positions at zero.','angles = [170, 84, 161]\nprint(angles[1])','Which angle is printed?','84','Index 0 is 170.','Index 1 is the second value.'],
+['Loop through frames','A loop visits each value once.','hits = 0\nfor a in [170, 85, 80, 165]:\n    if a <= 90:\n        hits += 1\nprint(hits)','How many low frames?','2','Count both 85 and 80.','Two low frames can belong to one squat.'],
+['Write a function','A function can return a result to its caller.','def is_down(a):\n    ___ a <= 90\n\nprint(is_down(85))','Type the missing Python keyword.','return','Send the result back, rather than printing inside the function.','This call returns True.'],
+['Meet the Pi','A Raspberry Pi 5 is a small computer. It runs an operating system and can run Python.','coach.py  →  Python 3','Which command runs the script on the Pi?',['git coach.py','python3 coach.py','print coach.py'],1,'Choose the interpreter followed by the filename.','Run it from the folder containing coach.py.'],
+['Find your files','On the Pi, pwd shows the current folder. ls lists its contents.','pi:~ $ ls\nDesktop  Downloads  coach','Which command opens the coach folder?','cd coach','cd means change directory.','Run ls again to see what is inside.'],
+['Connect safely','The camera cable needs to be fitted before a test.','Pi 5  ↔  ribbon cable  ↔  Camera Module','What should happen first?',['Start the camera','Reconnect while running','Have the coach shut down and unplug the Pi'],2,'Remove power before touching connectors.','Ask the coach to check the cable type and orientation.'],
+['Find the sensor','On Raspberry Pi OS Bookworm and later, use rpicam tools. This is a mock terminal.','rpicam-hello --list-cameras','Type the command above to list cameras.','rpicam-hello --list-cameras','There are two hyphens before list.','Example output: 0 : imx708. Your sensor name may differ.'],
+['Camera busy','A camera can already be in use by another app. Our classroom Pi may have a camera service running.','Failed to acquire camera: Device or resource busy','What would you check first?',['Delete the project','Ask the coach which app owns the camera','Pull out the cable'],1,'Check for another camera user.','Coordinate access before testing. Restore paused services afterward.'],
+['Capture with Python','Picamera2 lets Python talk to the camera. This example is simulated.','from picamera2 import Picamera2\ncam = Picamera2()\ncam.start_and_capture_file("brick.jpg")\ncam.close()','What is the saved filename?','brick.jpg','Look inside the quotes.','Capture gives an image. A separate model can find joints.'],
+['From pixels to angles','In our classroom demo, MoveNet estimates body landmarks in the browser.','image → landmarks → knee angle → rule','Which three points define a knee angle?',['Shoulder, wrist, ankle','Hip, knee, ankle','Hip, elbow, knee'],1,'The knee must be the middle point.','Our practice data skips the camera and model.'],
+['Remember the dip','A Boolean flag stores whether we have seen a low frame.','down = False\nif angle <= 90:\n    down = ___','What value remembers a dip?','True','Use a capital T.','Repeated low frames keep the same flag.'],
+['Count once','Only count when the person comes back up after a dip.','if down and angle >= 160:\n    reps += 1\n    down = ___','Clear the flag. Which value goes here?','False','The next standing frame must not count.','A new rep requires another dip.'],
+['Test the edge','Start with down = False and reps = 0. Watch for the exact limits.','[170, 90, 90, 159, 160, 170]','How many complete reps?','1','159 is still below the return threshold.','160 completes the rep. 170 adds nothing.'],
+['Final challenge','Predict first. Then check each frame using the sensor panel.','[170, 86, 81, 140, 88, 165, 90, 160, 85]','How many complete reps?','2','A second dip before standing is still part of the same rep.','165 and 160 finish reps. The last dip is unfinished. Try the real Python starter below.']]
+let index=0,done=[],choice=-1
+try{[index,done]=JSON.parse(localStorage.getItem('pixelLab1'))||[0,[]]}catch{}
+function save(){try{localStorage.setItem('pixelLab1',JSON.stringify([index,done]))}catch{$('warn').textContent='Storage unavailable.'}}
+function show(i){
+index=i;choice=-1;let [title,desc,code,q,a]=missions[i],multi=Array.isArray(a)
+$('score').textContent=done.length+'/18 · '+done.length*100+' XP'
+$('nav').innerHTML=missions.map((m,j)=>'<button class="'+(j===i?'active':done.includes(j)?'pass':'')+'" title="'+m[0]+'" onclick="show('+j+')">'+(j+1)+'</button>').join('')
+$('unit').textContent=(i<7?'01 / PYTHON':i<13?'02 / PI + CAMERA':'03 / SQUAT LOGIC')+'   ·   '+(i+1)+'/18'
+$('title').textContent=title;$('desc').textContent=desc;$('snippet').textContent=code;$('question').textContent=q
+$('entry').value='';$('entry').disabled=$('entry').hidden=multi;$('choices').replaceChildren()
+if(multi)a.forEach((v,j)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>{choice=j;for(let el of $('choices').children)el.classList.toggle('selected',el===b)};$('choices').append(b)})
+$('feedback').textContent='';$('next').hidden=true;$('submit').disabled=false;save()}
+$('answer').onsubmit=e=>{e.preventDefault();let m=missions[index],ok=Array.isArray(m[4])?choice===m[5]:$('entry').value.trim()===m[4]
+if(!ok){$('feedback').textContent='Try again. '+m.at(-2);return}
+if(!done.includes(index))done.push(index)
+$('feedback').textContent='✓ '+m.at(-1);$('score').textContent=done.length+'/18 · '+done.length*100+' XP'
+$('next').hidden=false;$('next').textContent=index===17?(done.length===18?'All clear! Review →':'Try an unfinished mission →'):'Next mission →';$('submit').disabled=true;save()}
+$('next').onclick=()=>show(index<17?index+1:missions.findIndex((_,j)=>!done.includes(j))<0?0:missions.findIndex((_,j)=>!done.includes(j)))
+$('hint').onclick=()=>$('feedback').textContent=missions[index].at(-2)
+$('again').onclick=()=>show(index)
+let frames=[170,86,81,140,88,165,90,160,85],pos,down,reps
+function draw(){
+let a=frames[pos],r=(a+20)*Math.PI/180,x=165-65*Math.sin(r),y=105+65*Math.cos(r)
+$('leg').setAttribute('d','M158 166 H143 L165 105 L'+x+' '+y+' l10 -17')
+$('head').setAttribute('cx',x+16);$('head').setAttribute('cy',y-27)
+$('degree').textContent=a+'°';$('count').textContent=reps+' REPS';$('line').textContent='Frame '+(pos+1)+' / 9 · down = '+(down?'True':'False')
+$('trace').textContent=frames.slice(0,pos+1).join(' → ');$('step').disabled=pos===8}
+$('reset').onclick=()=>{pos=reps=0;down=false;draw()}
+$('step').onclick=()=>{let a=frames[++pos];if(a<=90)down=true;else if(down&&a>=160){reps++;down=false}draw()}
+$('reset').onclick();show(index)
+
+function download(name,source){
+let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([source],{type:'text/plain'}));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)}
+$('starter').onclick=()=>download('practice.py',"\"\"\"Run python3 practice.py on any computer. No camera or packages needed.\"\"\"\ndef count_reps(angles):\n    reps = 0\n    down = False\n    for angle in angles:\n        # TODO: replace pass with your rules. Try the last mission first.\n        pass\n    return reps\n\nif __name__ == \"__main__\":\n    cases = [([], 0), ([170, 140, 170], 0), ([170, 85, 80], 0),\n             ([170, 90, 90, 160, 170], 1), ([170, 91, 165], 0),\n             ([170, 85, 159, 85, 170], 1), ([170, 78, 168, 82, 165], 2)]\n    passed = 0\n    for angles, expected in cases:\n        actual = count_reps(angles)\n        passed += actual == expected\n        print(\"PASS\" if actual == expected else \"TRY AGAIN\", angles, \"expected\", expected, \"got\", actual)\n    print(passed, \"of\", len(cases), \"passed\")\n")
+$('capture').onclick=()=>download('camera_demo.py',"\"\"\"Coach-supervised Raspberry Pi only. Saves one local photo in a new folder.\"\"\"\nfrom pathlib import Path\nfrom tempfile import mkdtemp\n\ndef main():\n    print(\"Point the camera at a LEGO brick. Keep people and private information out of frame.\")\n    if input(\"Type PHOTO to capture one local image: \").strip() != \"PHOTO\":\n        print(\"Cancelled\")\n        return\n    from picamera2 import Picamera2\n    path = Path(mkdtemp(prefix=\"lego-\", dir=str(Path.home()))) / \"brick.jpg\"\n    camera = Picamera2()\n    try:\n        camera.start_and_capture_file(str(path))\n        print(\"Saved\", path)\n    finally:\n        camera.close()\n\nif __name__ == \"__main__\":\n    main()\n")
+</script></html>
